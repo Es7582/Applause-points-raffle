@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Applause Point Raffle</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fff8dc;
+      color: #333;
+      padding: 40px;
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 {
+      color: #d4a017;
+      animation: fadeIn 2s ease-in;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 0.2em;
+    }
+    h2 {
+      font-size: 2em;
+      margin-bottom: 0.5em;
+    }
+    h3 {
+      font-size: 1.5em;
+      margin-top: 1.5em;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 0.5em;
+    }
+    p {
+      margin-top: 1em;
+      animation: fadeIn 2s ease-in;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background-color: #ffd700;
+      animation: fall 3s infinite;
+      border-radius: 50%;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(800px) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Raffle Entry Unlocked!</h1>
+  <h2>🎉 Surprise! You’ve Unlocked a Raffle Entry! 🎉</h2>
+  <h3>✅ You did it!</h3>
+
+  <p>If you've completed all activities by the end of the month you've unlocked a spot in our exclusive applause point raffle. Your dedication has paid off!!
+  No need to submit anything! L&D is tracking completions and will automatically enter all qualified participants.</p>
+
+  <h3>🏆 What’s Next?</h3>
+  <ul>
+    <li>✨ Stay tuned for prize announcements</li>
+    <li>🎁 Winners will be revealed in early September</li>
+    <li>📢 Keep an eye on your inbox and the Connection post!</li>
+  </ul>
+
+  <h3>🌟 Applause Points</h3>
+  <p>You are entered into our exclusive applause points raffle!
+  The lucky winner will also get a Connections shout-out on next month's calendar!
+  Remember to add your new skills on UKG Pro to enhance your job profile! 💼 
+  Thank you for being awesome! 💛</p>
+
+  <script>
+    function createConfetti() {
+      for (let i = 0; i < 100; i++) {
+        let confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.top = Math.random() * -100 + 'px';
+        confetti.style.backgroundColor = ['#ffd700', '#ffec8b', '#fffacd'][Math.floor(Math.random() * 3)];
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+    window.onload = createConfetti;
+  </script>
+</body>
+</html>
